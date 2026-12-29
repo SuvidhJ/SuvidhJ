@@ -1,138 +1,29 @@
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark.svg">
-  <img src="./assets/hero-light.svg" width="100%" alt="Suvidh Jain, backend and distributed-systems engineer. A terminal runs make verify across the portfolio: six claims reproduce, two refuted results are kept on record, and each line names the file that produces it.">
-</picture>
+# Suvidh Jain
 
-<p align="center">
-<!-- Commit resume.pdf to this repo, then uncomment. It is the link recruiters click first.
-<a href="./resume.pdf"><img alt="Résumé" src="https://img.shields.io/badge/R%C3%A9sum%C3%A9-PDF-1f883d?style=for-the-badge"></a>
--->
-<a href="mailto:suvidh.jain3@gmail.com"><img alt="Email" src="https://img.shields.io/badge/email-suvidh.jain3%40gmail.com-1f883d?style=for-the-badge&logo=gmail&logoColor=white"></a>
-<a href="https://www.linkedin.com/in/suvidh-jain-72a88728a/"><img alt="LinkedIn" src="https://img.shields.io/badge/LinkedIn-suvidh--jain-0a66c2?style=for-the-badge&logo=linkedin&logoColor=white"></a>
-<a href="https://suvidh.is-a.dev"><img alt="Website" src="https://img.shields.io/badge/site-suvidh.is--a.dev-24292f?style=for-the-badge&logo=githubpages&logoColor=white"></a>
-</p>
+I live in Mumbai and mostly work on backends, distributed systems and infrastructure, with a fair bit of data and ML mixed in. Most of my code is public. If something here is useful to you, or you'd have done it differently, open an issue.
 
-**Every number on this page links to the file that produces it.** I build backend and distributed systems, and then the machinery that tries to break them. When a result doesn't survive that, the repo says so, and so does this page.
+<a href="https://github.com/SuvidhJ?tab=repositories"><picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/SuvidhJ/SuvidhJ/live/hero-phone.svg"><img src="https://raw.githubusercontent.com/SuvidhJ/SuvidhJ/live/hero-wide.svg" width="100%" align="top" alt="One endless fall, always looking straight down: from Earth through the clouds to a town, its car park, a phone in someone&#x27;s hands, the servers that answer it, the bits on a disk, and out into space to Earth again."></picture></a>
 
-<br>
+<sub>When it's night in India, it's night up there too. The bits at the end are from the latest Bitcoin block. It all updates every hour.</sub>
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/rule-flagship-dark.svg">
-  <img src="./assets/rule-flagship-light.svg" width="100%" alt="Flagship">
-</picture>
+### Tech stack
 
-<a href="https://github.com/SuvidhJ/Raft_Consensus_Algorithm">
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/raft-dark.svg">
-  <img src="./assets/raft-light.svg" width="100%" alt="raft-kv: Raft written from scratch in Go and chaos-tested. 0 of 177,568 acknowledged writes lost across 200 leader crashes; 500 of 500 chaos runs linearizable; 5 consensus bugs found; p99 write recovery 514 ms.">
-</picture>
-</a>
+<!-- stack -->
+<picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/SuvidhJ/SuvidhJ/live/stack-phone.svg"><img src="https://raw.githubusercontent.com/SuvidhJ/SuvidhJ/live/stack-wide.svg" width="100%" align="top" alt="Web: React, TypeScript, Vite, Express, Tailwind CSS, Next.js, Three.js. Data and ML: NumPy, Python, pandas, FastAPI, SciPy, scikit-learn, PyTorch. Infrastructure: GitHub Actions, Go, Docker, gRPC, Kubernetes. Databases: SQLAlchemy, SQL, Redis, PostgreSQL, DuckDB. Also JavaScript, C, Rust, Node.js, MCP, Flask."></picture>
+<!-- /stack -->
 
-- **0 of 177,568** acknowledged writes lost across **200 forced leader crashes**, every key checked with no sampling. Writes resume in 353 ms median, 514 ms p99. The leader *process* is hard-killed each time, then restarted from its WAL · [`docs/BENCHMARKS.md`](https://github.com/SuvidhJ/Raft_Consensus_Algorithm/blob/main/docs/BENCHMARKS.md#1-leader-crash-failover-cmdfailover)
-- **500 / 500** seeded chaos runs linearizable under [Porcupine](https://github.com/anishathalye/porcupine): 118,948 operations through 1,426 node crashes, 2,830 partitions and ~195k dropped messages · [`tests/chaos_test.go`](https://github.com/SuvidhJ/Raft_Consensus_Algorithm/blob/main/tests/chaos_test.go)
-- **8 consensus bugs** caught by testing, all of which had passed the unit and integration suites: 3 by the chaos suite and 5 by the failover benchmark, including a State Machine Safety violation where a restarted ex-leader applied uncommitted entries. Each is pinned by a regression test. The fixes cut p99 recovery from **1,140 ms to 514 ms** and post-crash leader churn from **38% to 0%** · [`docs/CORRECTNESS.md`](https://github.com/SuvidhJ/Raft_Consensus_Algorithm/blob/main/docs/CORRECTNESS.md#bugs-the-failover-benchmark-caught)
+### Projects
 
-<details>
-<summary><b>The bug worth reading:</b> a livelock that unit and integration tests couldn't see</summary>
-<br>
+<a href="https://github.com/SuvidhJ/Geospatial-file-measurement-API"><picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/SuvidhJ/SuvidhJ/live/earth-phone.svg"><img src="https://raw.githubusercontent.com/SuvidhJ/SuvidhJ/live/earth-wide.svg" width="50%" align="top" alt="Geospatial API. Upload a survey file and get the real areas and lengths back, wherever the land is."></picture></a><a href="https://github.com/SuvidhJ/Loan-Performance-Intelligence-Engine"><picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/SuvidhJ/SuvidhJ/live/town-phone.svg"><img src="https://raw.githubusercontent.com/SuvidhJ/SuvidhJ/live/town-wide.svg" width="50%" align="top" alt="LPIE. Predicts which home loans will be late, default or get paid off early."></picture></a><a href="https://github.com/SuvidhJ/gatehouse"><picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/SuvidhJ/SuvidhJ/live/carpark-phone.svg"><img src="https://raw.githubusercontent.com/SuvidhJ/SuvidhJ/live/carpark-wide.svg" width="50%" align="top" alt="gatehouse. Check-in, bays, billing and a live floor plan for a mall car park."></picture></a><a href="https://github.com/SuvidhJ/Handoff"><picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/SuvidhJ/SuvidhJ/live/phone-phone.svg"><img src="https://raw.githubusercontent.com/SuvidhJ/SuvidhJ/live/phone-wide.svg" width="50%" align="top" alt="Handoff. Airline support that looks up past answers, and hands you to a person when it should."></picture></a><a href="https://github.com/SuvidhJ/Raft_Consensus_Algorithm"><picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/SuvidhJ/SuvidhJ/live/servers-phone.svg"><img src="https://raw.githubusercontent.com/SuvidhJ/SuvidhJ/live/servers-wide.svg" width="50%" align="top" alt="raft-kv. My own Raft, written from scratch. It keeps your data safe when a server dies."></picture></a><a href="https://github.com/SuvidhJ/chainlens-explorer"><picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/SuvidhJ/SuvidhJ/live/bits-phone.svg"><img src="https://raw.githubusercontent.com/SuvidhJ/SuvidhJ/live/bits-wide.svg" width="50%" align="top" alt="Bitcoin tools. chainlens reads raw blocks, txforge builds transactions, sherlock traces them."></picture></a>
 
-A node rejected pre-votes while it believed a leader was alive: `leader != 0 && now < electionDeadline`. But every node resets its *own* deadline after a failed pre-vote. After certain partition sequences, every node stayed a follower and took turns failing pre-vote against the others' freshly reset deadlines. The result was no leader, indefinitely. Unit and integration suites passed clean; only the chaos harness found it. The fix anchors rejection to the last *genuine* contact from a leader, not to a deadline the node moves itself.
+### Recent activity
 
-</details>
+<!-- activity -->
+<a href="https://github.com/SuvidhJ/twiggy-genie"><picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/SuvidhJ/SuvidhJ/live/activity1-phone.svg"><img src="https://raw.githubusercontent.com/SuvidhJ/SuvidhJ/live/activity1-wide.svg" width="100%" align="top" alt="Work on twiggy-genie"></picture></a><a href="https://github.com/SuvidhJ/Geospatial-file-measurement-API"><picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/SuvidhJ/SuvidhJ/live/activity2-phone.svg"><img src="https://raw.githubusercontent.com/SuvidhJ/SuvidhJ/live/activity2-wide.svg" width="100%" align="top" alt="Work on Geospatial-file-measurement-API"></picture></a><a href="https://github.com/Mbed-TLS/mbedtls/pull/11125"><picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/SuvidhJ/SuvidhJ/live/activity3-phone.svg"><img src="https://raw.githubusercontent.com/SuvidhJ/SuvidhJ/live/activity3-wide.svg" width="100%" align="top" alt="Set now in x509_crt_verify_chain without MBEDTLS_HAVE_TIME_DATE. My PR to mbedtls #11125, still in review"></picture></a><a href="https://github.com/Mbed-TLS/TF-PSA-Crypto/pull/1026"><picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/SuvidhJ/SuvidhJ/live/activity4-phone.svg"><img src="https://raw.githubusercontent.com/SuvidhJ/SuvidhJ/live/activity4-wide.svg" width="100%" align="top" alt="Remove Glibc&#x27;s _Generic string macros before C11. My PR to TF-PSA-Crypto #1026, still in review"></picture></a><a href="https://github.com/Mbed-TLS/TF-PSA-Crypto/pull/1025"><picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/SuvidhJ/SuvidhJ/live/activity5-phone.svg"><img src="https://raw.githubusercontent.com/SuvidhJ/SuvidhJ/live/activity5-wide.svg" width="100%" align="top" alt="Use __extension__ _Static_assert before C11 with GCC and Clang. My PR to TF-PSA-Crypto #1025, still in review"></picture></a>
+<!-- /activity -->
 
-<br>
+### My year on GitHub
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/rule-work-dark.svg">
-  <img src="./assets/rule-work-light.svg" width="100%" alt="Selected work">
-</picture>
+<picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/SuvidhJ/SuvidhJ/live/year-phone.svg"><img src="https://raw.githubusercontent.com/SuvidhJ/SuvidhJ/live/year-wide.svg" width="100%" align="top" alt="My GitHub contributions over the last year, one bar for each week, drawn as one trip round the sun."></picture>
 
-<table>
-<tr>
-<td width="50%" valign="top">
-<a href="https://github.com/SuvidhJ/Handoff"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/card-handoff-dark.svg"><img src="./assets/card-handoff-light.svg" width="100%" alt="Handoff: a support agent that escalates 79 of 82 classifier errors to a person instead of sending them."></picture></a>
-<sub><b>Evidence</b> · <a href="https://github.com/SuvidhJ/Handoff/blob/main/reports/REPORT.md">REPORT.md</a> · <a href="https://github.com/SuvidhJ/Handoff/blob/main/README.md#what-is-misleading-about-the-headline-number">what the headline hides</a> · <a href="https://suvidhj.github.io/Handoff/">live demo</a></sub>
-</td>
-<td width="50%" valign="top">
-<a href="https://github.com/SuvidhJ/Loan-Performance-Intelligence-Engine"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/card-lpie-dark.svg"><img src="./assets/card-lpie-light.svg" width="100%" alt="Loan Performance Engine: 12-month default AUC 0.973 out-of-time on 8M Freddie Mac loan-months."></picture></a>
-<sub><b>Evidence</b> · <a href="https://github.com/SuvidhJ/Loan-Performance-Intelligence-Engine/blob/main/reports/model_card.md">model card</a> · <a href="https://github.com/SuvidhJ/Loan-Performance-Intelligence-Engine/blob/main/reports/explainability.md">confidence intervals</a> · <a href="https://github.com/SuvidhJ/Loan-Performance-Intelligence-Engine/tree/main/docs/decisions">decision register</a></sub>
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-<a href="https://github.com/SuvidhJ/gatehouse"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/card-gatehouse-dark.svg"><img src="./assets/card-gatehouse-light.svg" width="100%" alt="Gatehouse: slowest endpoint 4,022 ms to 2–5 ms at 1,000,828 sessions."></picture></a>
-<sub><b>Evidence</b> · <a href="https://github.com/SuvidhJ/gatehouse/blob/main/METRICS.md">METRICS.md</a>, with the "before" figures kept</sub>
-</td>
-<td width="50%" valign="top">
-<a href="https://github.com/SuvidhJ/Drift-aware-RAG-Label-free-detection-of-retrieval-degradation"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/card-drift-rag-dark.svg"><img src="./assets/card-drift-rag-light.svg" width="100%" alt="Drift-Aware RAG: a drift threshold moved to 10x less traffic gives 100% false alarms, so the pipeline reports calibrated z-scores."></picture></a>
-<sub><b>Evidence</b> · <a href="https://github.com/SuvidhJ/Drift-aware-RAG-Label-free-detection-of-retrieval-degradation/blob/main/STATUS.md">STATUS.md</a> · <a href="https://github.com/SuvidhJ/Drift-aware-RAG-Label-free-detection-of-retrieval-degradation/blob/main/FINDINGS.md">FINDINGS.md</a> · <code>python main.py transfer</code></sub>
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-<a href="https://github.com/SuvidhJ/Geospatial-file-measurement-API"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/card-geo-api-dark.svg"><img src="./assets/card-geo-api-light.svg" width="100%" alt="Geospatial Measurement API: area error under 0.25% against geodesic truth from 89 degrees south to 89 north."></picture></a>
-<sub><b>Evidence</b> · <a href="https://github.com/SuvidhJ/Geospatial-file-measurement-API#accuracy-validation">accuracy report</a> · <a href="https://github.com/SuvidhJ/Geospatial-file-measurement-API/blob/main/SECURITY.md">threat model</a></sub>
-</td>
-<td width="50%" valign="top">
-<a href="https://github.com/SuvidhJ/sherlock-chain-analysis"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/card-bitcoin-dark.svg"><img src="./assets/card-bitcoin-light.svg" width="100%" alt="Bitcoin from raw bytes: chain analysis, a PSBT builder and a transaction parser, with 12 chain-analysis heuristics."></picture></a>
-<sub><b>Evidence</b> · <a href="https://github.com/SuvidhJ/sherlock-chain-analysis/blob/main/APPROACH.md">APPROACH.md</a> · <a href="https://github.com/SuvidhJ/txforge">txforge</a> · <a href="https://github.com/SuvidhJ/chainlens-explorer">chainlens</a> · graded on hidden fixtures</sub>
-</td>
-</tr>
-</table>
-
-<details>
-<summary><b>More:</b> bytecode reverse-engineering, QUIC policing at HPE, an AI code reviewer, upstream work</summary>
-<br>
-
-- [**EvmPulse**](https://github.com/SuvidhJ/EvmPulse): EVM bytecode reverse-engineering without source. Disassembly, control-flow graphs, selector resolution, proxy and reentrancy detection. Analysis of 13 real contracts and a tool-vs-source walkthrough on USDT · [RESEARCH.md](https://github.com/SuvidhJ/EvmPulse/blob/main/RESEARCH.md)
-- [**QUIC identification and policing**](https://github.com/SuvidhJ/QUIC_Identification_and_Policing_HPE_CPP), built in HPE's Career Preview Program. An XGBoost model over sliding-window flow features classifies mirrored traffic, and the results drive Open vSwitch HTB queues and OpenFlow drop rules on IP, port and SNI · [demo](https://drive.google.com/file/d/1E00MFvj-J8lbFSxvHHEGhii9fvGoAayh/view)
-- [**Argus code reviewer**](https://github.com/SuvidhJ/AI_Code_Reviewer): multi-agent PR review with a verification pass against false positives. It learns from accept and reject feedback through Beta-Bernoulli calibration and ships with an eval corpus of trap cases · 339 deterministic tests
-- [**Incident-triage**](https://github.com/SuvidhJ/Incident-triage): an OpenEnv benchmark where an agent triages SRE incidents to a severity, owner and root cause
-- [**ASmap analysis**](https://github.com/SuvidhJ/ASMAP-Competency-Tests): a fresh ASmap from RPKI, IRR and Routeviews, diffed against a pinned baseline with Bitcoin Core's tooling
-- **Upstream:** [quick-select date filters](https://github.com/QuoteVote/quotevote-monorepo/pull/263), merged into QuoteVote
-
-
-</details>
-
-<br>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/rule-record-dark.svg">
-  <img src="./assets/rule-record-light.svg" width="100%" alt="On the record: what didn't hold">
-</picture>
-
-A result is only worth something if the process could have produced a different one. These stay on record.
-
-| | What went wrong | Where it's kept |
-| :-: | :-- | :-- |
-| ✗ | **A shipped column that ran backwards.** The loan engine's `confidence` output went into every submission row untested. Against a rule fixed in advance, it worked on one of four targets. On the other three it runs backwards: errors concentrate where the model agrees with itself, 6.7× on prepayment | [D37](https://github.com/SuvidhJ/Loan-Performance-Intelligence-Engine/blob/main/docs/decisions/D37-rules-and-confidence.md), one of [12 falsified claims](https://github.com/SuvidhJ/Loan-Performance-Intelligence-Engine/tree/main/docs/decisions) |
-| ✗ | **Seven published numbers, withdrawn.** Drift-Aware RAG's "3.00× better than random" was a 3-seed artifact; at 30 seeds it is 1.09×, p = 0.39. Its headline "blind spot" turned out to predict damage at AUC 0.77. Both are refuted in the repo, not deleted | [STATUS.md §4](https://github.com/SuvidhJ/Drift-aware-RAG-Label-free-detection-of-retrieval-degradation/blob/main/STATUS.md#4-numbers-that-were-published-and-are-now-withdrawn) |
-| ✗ | **A better number I didn't report.** Keeping a duplicated thread, quoting the best of five seeds and reporting accuracy instead of macro-F1 would have shown Handoff's classifier at 0.725, not 0.640. The harness runs both and prints the gap | [what the headline hides](https://github.com/SuvidhJ/Handoff/blob/main/README.md#what-is-misleading-about-the-headline-number) |
-| ✗ | **Five rounds on the wrong axis.** A fixture copied loan age into the calendar column, so the "out-of-time" splits were age splits. It is now a structural control with a test | [controls](https://github.com/SuvidhJ/Loan-Performance-Intelligence-Engine#the-three-structural-controls) |
-| ✗ | **433–515 duplicate ticket codes per million** in Gatehouse's first published version. Now zero, with the before figures still published | [METRICS.md](https://github.com/SuvidhJ/gatehouse/blob/main/METRICS.md) |
-
-<br>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/rule-experience-dark.svg">
-  <img src="./assets/rule-experience-light.svg" width="100%" alt="Experience">
-</picture>
-
-| | | |
-| :-- | :-- | :-- |
-| **Datamatics** | 2026 | GraphRAG compliance assistant for the EU AI Act: LangGraph agents over a Neo4j knowledge graph |
-| **Hewlett Packard Enterprise** · Career Preview Program | 2026 | QUIC flow identification and traffic policing with XGBoost and Open vSwitch |
-| **SentinelGuard AI** · co-founder, founding engineer | 2024–25 | gRPC services on Kubernetes, observed with Prometheus and Grafana |
-| **Myciti 360** | 2025 | YOLOv8 computer-vision pipeline at 97.1% precision |
-| **S M Techno Consultants** | 2024–25 | Next.js frontend with SSR, tested with Jest and Playwright |
-
-🏆 **1st of 100+ teams**, J.P. Morgan Code for Good 2025 · **Finalist**, Intain FinTech Challenge 2026 · **Head of Projects**, Mozilla Firefox Club VIT · **VIT Vellore**, B.Tech CSE 2027, CGPA 9.26
-
-**Stack:** **Go** · **Python** · **C++** · **TypeScript** · Java · gRPC · Postgres · Redis · RabbitMQ · Docker · Kubernetes · AWS · Prometheus · PyTorch · scikit-learn · LangGraph · Neo4j
-
-<br>
-
-<p align="center">
-<b>Open to SDE internships and 2027 new-grad roles in systems, backend and ML infrastructure.</b><br>
-<sub>If your system has to stay correct when things go wrong, <a href="mailto:suvidh.jain3@gmail.com">let's talk</a>.</sub>
-</p>
+You can find me at [suvidh.is-a.dev](https://suvidh.is-a.dev), on [LinkedIn](https://www.linkedin.com/in/suvidh-jain-72a88728a), or by email at [suvidh.jain3@gmail.com](mailto:suvidh.jain3@gmail.com).

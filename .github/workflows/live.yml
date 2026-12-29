@@ -1,0 +1,54 @@
+name: Redraw
+
+on:
+  schedule:
+    - cron: "17 * * * *"
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: redraw
+  cancel-in-progress: false
+
+jobs:
+  redraw:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GIT_AUTHOR_NAME: SuvidhJ
+      GIT_AUTHOR_EMAIL: suvidh.jain2023@vitstudent.ac.in
+      GIT_COMMITTER_NAME: SuvidhJ
+      GIT_COMMITTER_EMAIL: suvidh.jain2023@vitstudent.ac.in
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: art/requirements.txt
+      - run: pip install -q -r art/requirements.txt
+      - run: python art/build.py "$RUNNER_TEMP/live"
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+
+      # The README only changes when an activity row links somewhere new.
+      - name: Save the README if it changed
+        run: |
+          if ! git diff --quiet README.md; then
+            git commit -m "Update recent activity" README.md
+            git push
+          fi
+
+      # The pictures live on their own branch as one commit, replaced every hour.
+      # The history stays small and none of these count as contributions.
+      - name: Publish the pictures
+        run: |
+          git switch --orphan live
+          cp "$RUNNER_TEMP"/live/*.svg .
+          git add ./*.svg
+          git commit -qm "Redraw"
+          git push --force origin live
